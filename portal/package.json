@@ -11,6 +11,7 @@
     "preview": "vitepress preview ."
   },
   "dependencies": {
+    "debug": "^4.4.0",
     "js-yaml": "^4.1.0",
     "mermaid": "^11.4.1",
     "vitepress": "^1.6.3",
