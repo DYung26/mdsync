@@ -41,6 +41,16 @@ export default withMermaid(
       server: {
         allowedHosts: ['.ts.net', 'localhost', '127.0.0.1'],
       },
+      optimizeDeps: {
+        include: [
+          'mermaid',
+          'dayjs',
+          '@braintree/sanitize-url',
+          'debug',
+          'cytoscape',
+          'cytoscape-cose-bilkent',
+        ],
+      },
       resolve: {
         preserveSymlinks: true,
         dedupe: ['vue'],
