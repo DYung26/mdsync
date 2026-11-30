@@ -111,9 +111,13 @@ repair_worktrees() {
     if [[ -e "$wt_root/.git" ]]; then
       wt_paths+=("$wt_root")
     else
-      local sub
+      local sub base
       for sub in "$wt_root"/*; do
         [[ -d "$sub" && -e "$sub/.git" ]] || continue
+        base="$(basename "$sub")"
+        case "$base" in
+          *.grove-bak|.stfolder) continue ;;
+        esac
         wt_paths+=("$sub")
       done
     fi
@@ -122,12 +126,12 @@ repair_worktrees() {
   if [[ "${#wt_paths[@]}" -gt 0 ]]; then
     log_info "git -C \"$repo_dir\" worktree repair ${wt_paths[*]}"
     if [[ "$APPLY" -eq 1 ]]; then
-      git -C "$repo_dir" worktree repair "${wt_paths[@]}"
+      git -C "$repo_dir" worktree repair "${wt_paths[@]}" || log_warn "Some worktree pointers in $wt_root could not be repaired (orphaned/stale)"
     fi
   else
     log_info "git -C \"$repo_dir\" worktree repair"
     if [[ "$APPLY" -eq 1 ]]; then
-      git -C "$repo_dir" worktree repair
+      git -C "$repo_dir" worktree repair || true
     fi
   fi
 }
