@@ -1,0 +1,19 @@
+{
+  "name": "mdsync-docs-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight local VitePress documentation preview portal for mdsync workspaces",
+  "scripts": {
+    "prepare-docs": "node scripts/prepare-docs.mjs",
+    "dev": "node scripts/prepare-docs.mjs && vitepress dev .",
+    "build": "node scripts/prepare-docs.mjs && vitepress build .",
+    "preview": "vitepress preview ."
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "mermaid": "^11.4.1",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}
