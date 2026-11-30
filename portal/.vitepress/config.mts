@@ -38,6 +38,9 @@ export default withMermaid(
     },
     mermaid: {},
     vite: {
+      server: {
+        allowedHosts: ['.ts.net', 'localhost', '127.0.0.1'],
+      },
       resolve: {
         preserveSymlinks: true,
         dedupe: ['vue'],
