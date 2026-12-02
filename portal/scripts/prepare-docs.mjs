@@ -346,6 +346,12 @@ function main() {
 
   fs.writeFileSync(path.join(CONTENT_DIR, 'index.md'), lines.join('\n'), 'utf8');
 
+  const publicSrc = path.join(PORTAL_ROOT, 'public');
+  const publicLink = path.join(CONTENT_DIR, 'public');
+  if (fs.existsSync(publicSrc) && !fs.existsSync(publicLink)) {
+    fs.symlinkSync(publicSrc, publicLink, 'dir');
+  }
+
   console.log(
     `[prepare-docs] Indexed ${indexedProjects.length} project(s) (${sidebar.reduce(
       (acc, g) => acc + g.items.length,
