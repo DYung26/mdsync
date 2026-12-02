@@ -22,9 +22,13 @@ export default defineConfig({
   srcDir: 'content',
   title: 'Docs Portal',
   description: 'Lightweight local Markdown & Mermaid documentation preview portal',
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+  ],
   ignoreDeadLinks: true,
   cleanUrls: false,
   themeConfig: {
+    logo: '/logo.svg',
     search: {
       provider: 'local',
     },
